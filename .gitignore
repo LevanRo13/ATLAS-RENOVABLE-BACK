@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Environment variables
+.env
+
+# Build output
+/dist
+
+# Prisma generated
+/generated/prisma
+
+# SQLite database files
+*.db
+*.db-journal
+
+# Data - uploads y exports (mantener estructura con .gitkeep)
+data/uploads/*
+!data/uploads/.gitkeep
+data/exports/thumbnails/*
+!data/exports/thumbnails/.gitkeep
+data/layers/**/*
+!data/layers/**/.gitkeep
+
+# Logs
+*.log
+npm-debug.log*
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+Thumbs.db
+.DS_Store
+
+# Coverage
+/coverage

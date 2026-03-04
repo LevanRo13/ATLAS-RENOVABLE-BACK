@@ -1,0 +1,171 @@
+// prisma/schema.prisma
+// Atlas CLIOPE V2 - Energías Renovables de Mendoza
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+// ============================================
+// USUARIOS Y AUTENTICACIÓN
+// ============================================
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         String   @default("VIEWER")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relaciones
+  savedMaps  SavedMap[]
+  uploadLogs UploadLog[]
+  sessions   Session[]
+}
+
+model Session {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  token     String   @unique
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([token])
+}
+
+// ============================================
+// CATEGORÍAS Y CAPAS
+// ============================================
+
+model Category {
+  id    String  @id @default(uuid())
+  name  String  @unique
+  slug  String  @unique
+  icon  String?
+  color String?
+  order Int     @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  layers Layer[]
+}
+
+model Layer {
+  id          String  @id @default(uuid())
+  name        String
+  slug        String  @unique
+  description String?
+
+  // Archivo
+  filePath     String
+  fileSize     Int?
+  featureCount Int @default(0)
+
+  // Categoría
+  categoryId String
+  category   Category @relation(fields: [categoryId], references: [id])
+
+  // Visualización
+  visible Boolean @default(false)
+  opacity Float   @default(1.0)
+  zIndex  Int     @default(1)
+
+  // Estilo
+  styleType   String @default("graduated")
+  colorScheme String @default("YlOrRd")
+
+  // Metadata
+  metadata LayerMetadata?
+
+  // Auditoría
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  uploadedBy String?
+
+  @@index([categoryId])
+  @@index([slug])
+}
+
+model LayerMetadata {
+  id      String @id @default(uuid())
+  layerId String @unique
+  layer   Layer  @relation(fields: [layerId], references: [id], onDelete: Cascade)
+
+  // Información geográfica
+  bbox         String?
+  projection   String  @default("EPSG:4326")
+  geometryType String?
+
+  // Fuente
+  source    String?
+  sourceUrl String?
+  year      Int?
+
+  // Atributos disponibles para filtros (JSON string)
+  attributes String
+
+  // Estadísticas (JSON string)
+  stats String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+// ============================================
+// MAPAS GUARDADOS
+// ============================================
+
+model SavedMap {
+  id     String @id @default(uuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  name        String
+  description String?
+
+  // Configuración del mapa (JSON string)
+  config String
+
+  // Thumbnail
+  thumbnail String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+}
+
+// ============================================
+// LOGS DE UPLOADS
+// ============================================
+
+model UploadLog {
+  id     String @id @default(uuid())
+  userId String
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  fileName String
+  fileSize Int
+  fileType String
+
+  // Resultado
+  status        String
+  errorMessage  String?
+  featuresCount Int?
+
+  generatedLayerId String?
+
+  uploadedAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([uploadedAt])
+}
