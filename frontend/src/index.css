@@ -1,0 +1,204 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Barlow", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-atlas-bg: #080f18;
+  --color-atlas-panel: rgba(11, 19, 30, 0.9);
+  --color-atlas-surface: rgba(20, 32, 48, 0.78);
+  --color-atlas-border: rgba(148, 163, 184, 0.16);
+  --color-solar: #f59e0b;
+  --color-biomass: #10b981;
+  --color-wind: #38bdf8;
+  --color-geo: #f97316;
+  --color-hydro: #22d3ee;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    background-color: var(--color-atlas-bg);
+    color: #e2e8f0;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(148, 163, 184, 0.28) transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background-color: rgba(148, 163, 184, 0.26);
+    border-radius: 999px;
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(148, 163, 184, 0.45);
+  }
+}
+
+/* OpenLayers controls styled to fit the cartographic dark HUD */
+.atlas-map .ol-control {
+  background-color: rgba(11, 19, 30, 0.86);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 0.75rem;
+  backdrop-filter: blur(10px);
+  padding: 2px;
+  box-shadow: 0 12px 30px rgba(2, 6, 23, 0.45);
+}
+
+.atlas-map .ol-zoom {
+  top: auto;
+  left: auto;
+  right: 1rem;
+  bottom: 4.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.atlas-map .ol-zoom button {
+  background: transparent;
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+
+.atlas-map .ol-zoom button:hover,
+.atlas-map .ol-zoom button:focus-visible {
+  background-color: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+  outline: none;
+}
+
+.atlas-map .ol-scale-line {
+  background: rgba(11, 19, 30, 0.82);
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-radius: 0.5rem;
+  left: auto;
+  right: 1rem;
+  bottom: 1.5rem;
+  padding: 3px 6px;
+}
+
+.atlas-map .ol-scale-line-inner {
+  border-color: #cbd5e1;
+  color: #e2e8f0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+.atlas-map .ol-attribution {
+  background: rgba(8, 15, 24, 0.7);
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  border-radius: 0.5rem;
+  bottom: 0.5rem;
+  right: 1rem;
+  max-width: calc(100vw - 2rem);
+}
+
+.atlas-map .ol-attribution ul {
+  color: #94a3b8;
+  text-shadow: none;
+  font-size: 10px;
+}
+
+.atlas-map .ol-attribution a {
+  color: #cbd5e1;
+}
+
+.atlas-map .ol-attribution button {
+  color: #cbd5e1;
+  background: transparent;
+}
+
+.hud-panel {
+  background: linear-gradient(180deg, rgba(13, 22, 35, 0.92), rgba(9, 16, 26, 0.88));
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 20px 50px rgba(2, 6, 23, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.hud-chip {
+  background: rgba(15, 26, 40, 0.85);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  backdrop-filter: blur(12px);
+}
+
+/* Range sliders */
+input[type='range'].atlas-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.25);
+  outline: none;
+}
+
+input[type='range'].atlas-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--range-color, #f59e0b);
+  border: 2px solid #0f172a;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+}
+
+input[type='range'].atlas-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--range-color, #f59e0b);
+  border: 2px solid #0f172a;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+}
+
+/* Subtle architectural grid for Auth & Admin views */
+.atlas-grid-bg {
+  background-color: #080f18;
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(245, 158, 11, 0.12), transparent 36%),
+    radial-gradient(circle at 82% 84%, rgba(34, 211, 238, 0.1), transparent 38%),
+    linear-gradient(rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+}
+
+@keyframes hud-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hud-in {
+  animation: hud-fade-in 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
