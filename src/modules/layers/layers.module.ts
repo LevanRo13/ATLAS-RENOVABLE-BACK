@@ -4,6 +4,7 @@ import { LayersService } from './layers.service';
 
 @Module({
   controllers: [LayersController],
-  providers: [LayersService]
+  providers: [LayersService],
+  exports: [LayersService],
 })
 export class LayersModule {}
